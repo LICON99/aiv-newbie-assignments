@@ -4,6 +4,7 @@
     <img src="assets/aiv_logo.png" alt="AIV" width="180">
   </picture>
 </p>
+<img width="1853" height="1026" alt="Screenshot from 2026-12-28 02-36-17" src="https://github.com/user-attachments/assets/d39b69b8-7547-4402-a04d-6e6ce9f8d78f" />
 
 # AIV 신입 커리큘럼 — 베이스 워크스페이스 (Gazebo 시뮬레이션)
 
