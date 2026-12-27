@@ -1,9 +1,16 @@
 ground_seg_node:
   ros__parameters:
     # 실행할 알고리즘. 제공된 코드에는 z_threshold만 있다.
-    # 과제에서 ransac, patchworkpp를 추가한다.
+    # 과제에서 ransac, patchworkpp를 추가하고, 이 값을 바꿔 실행한다.
     algorithm: "z_threshold"
 
     z_threshold:
       # 이 높이보다 낮은 점을 지면으로 본다 [m]. 센서 좌표계 기준.
       height: -0.60
+
+    # 과제: 아래 두 알고리즘의 파라미터를 채운다.
+    # 채울 때는 {} 를 지우고 z_threshold처럼 아랫줄에 "이름: 값"을 적는다.
+    # (값이 없는 채로 {} 까지 지우면 launch가 실행되지 않는다.)
+    ransac: {}
+
+    patchworkpp: {}
