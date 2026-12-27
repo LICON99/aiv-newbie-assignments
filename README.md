@@ -77,31 +77,3 @@ ros2 service call /erp42/mode_command erp42_msgs/srv/ModeCommand "{manual_mode: 
 ## 5. 과제 패키지 더하기
 
 과제마다 브랜치가 하나씩 있다. 과제 브랜치의 폴더를 이 워크스페이스로 가져와 그 안에서 구현한다.
-PC의 터미널(컨테이너 밖)에서, `aiv_ws` 폴더에서 실행한다. 아래는 3주차 과제1의 예다.
-
-```bash
-git fetch origin week3-perception_LiDAR_ground_seg
-```
-
-```bash
-git checkout FETCH_HEAD -- week3-perception
-```
-
-`week3-perception/` 폴더에 과제지와 제공 코드가 생긴다. 컨테이너 안에서 빌드하고 실행한다.
-
-```bash
-colcon build --symlink-install --packages-select lidar_ground_seg
-```
-
-```bash
-source install/setup.bash
-```
-
-```bash
-ros2 launch lidar_ground_seg ground_seg.launch.py
-```
-
-| 과제 | 브랜치 |
-|---|---|
-| 3주차 과제1 Ground Segmentation | `week3-perception_LiDAR_ground_seg` |
-| 3주차 과제2 Clustering | `week3-perception_LiDAR_clustering` |
