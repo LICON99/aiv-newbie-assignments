@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>3주차 과제2 - Clustering</title>
+<style>
+  @page { size: A4; margin: 15mm 19mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; font-size: 10.2pt; line-height: 1.48; color: #1c1f23; margin: 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 7pt; }
+  .logo { height: 15mm; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; letter-spacing: -0.3pt; }
+  .sub { color: #555; font-size: 9.5pt; margin-bottom: 12pt; }
+  h2 { font-size: 11.5pt; margin: 11pt 0 4pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #17406d; color: #17406d; }
+  h3 { font-size: 10pt; margin: 6pt 0 1pt; color: #444; }
+  code { font-family: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; background: #eef1f5; padding: 0.5pt 3pt; border-radius: 2pt; }
+  table { border-collapse: collapse; width: 100%; margin: 0; }
+  td { border: 0.6pt solid #b9c0c9; padding: 2.5pt 7pt; vertical-align: top; }
+  td:first-child { width: 19%; background: #f3f5f8; font-weight: 600; }
+  ol { margin: 2pt 0; padding-left: 18pt; }
+  ul { margin: 2pt 0; padding-left: 16pt; }
+  li { margin: 2.5pt 0; }
+  ol.subq { list-style: none; margin: 1pt 0 0; padding-left: 4pt; }
+  ol.subq > li::before { content: counters(list-item, "-") ". "; }
+  svg text { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>3주차 과제2 — Clustering</h1>
+  <img class="logo" src="../aiv_logo.png" alt="AIV">
+</div>
+
+<table>
+  <tr><td>목표</td><td>지면이 제거된 점들을 물체 단위로 묶고, 그중 라바콘만 남겨 점마다 물체 번호를 붙인다.</td></tr>
+  <tr><td>입력 토픽</td><td><code>/lidar/nonground</code></td></tr>
+  <tr><td>출력 토픽</td><td><code>/lidar/clustered</code></td></tr>
+  <tr><td>패키지 이름</td><td><code>lidar_clustering</code></td></tr>
+  <tr><td>제출 파일</td><td>① 보고서 PDF &nbsp;② 발표 PPT (보고서 내용을 발표용으로 정리) &nbsp;③ 패키지 소스 &nbsp;④ 시연 영상</td></tr>
+</table>
+
+<h2>전체 파이프라인</h2>
+<svg viewBox="0 -2 720 150" width="100%" style="display:block;margin:6pt 0 0"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#555"/></marker></defs><text x="188.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">인지</text><line x1="0" y1="130" x2="376" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="439.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">판단</text><line x1="404" y1="130" x2="474" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="529.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">제어</text><line x1="494" y1="130" x2="564" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="652.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">차량 인터페이스</text><line x1="584" y1="130" x2="720" y2="130" stroke="#c3cad3" stroke-width="1"/><rect x="0" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">LiDAR 드라이버</text><rect x="0" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">카메라 드라이버</text><line x1="82" y1="40" x2="97" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="82" y1="100" x2="97" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="98" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="139.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">지면 제거</text><rect x="98" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="139.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">BEV 변환</text><line x1="180" y1="40" x2="195" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="180" y1="100" x2="195" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="196" y="22" width="82" height="36" rx="3" fill="#17406d" stroke="#17406d" stroke-width="1"/><text x="237.0" y="44.0" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">클러스터링</text><rect x="196" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="237.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">차선 분할</text><line x1="278" y1="40" x2="293" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="278" y1="100" x2="293" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="294" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">BBox 생성</text><rect x="294" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="97.5" text-anchor="middle" font-size="11" fill="#1c1f23">차선</text><text x="335.0" y="110.5" text-anchor="middle" font-size="11" fill="#1c1f23">클러스터링</text><text x="237" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#17406d">이번 과제 ▼</text><path d="M376,40 H390 V62 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M376,100 H390 V78 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="404" y="46" width="70" height="48" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="439.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">경로 계획</text><line x1="474" y1="70" x2="493" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="494" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="529.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">제어</text><line x1="564" y1="70" x2="583" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="584" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="619.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">시리얼 브릿지</text><line x1="654" y1="70" x2="673" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="674" y="52" width="46" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="697.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">차량</text></svg>
+
+<h2>유의 사항</h2>
+<ul>
+  <li>토픽 이름과 패키지 이름은 위 표를 그대로 따름. 다음 단계인 BBox 생성이 이 출력 토픽을 입력으로 사용함.</li>
+  <li>입력은 과제1에서 만든 지면 제거 노드의 출력을 사용함.</li>
+  <li>Gazebo 맵의 라바콘(밑면 0.50 m × 0.50 m, 높이 1.09 m)만 남기고, 그 밖의 점은 출력하지 않음.</li>
+  <li>출력은 <code>PointCloud2</code>이고, 점마다 <code>x</code>, <code>y</code>, <code>z</code>, <code>cluster_id</code> 필드를 가짐. <code>header</code>는 입력과 동일하게 유지함.</li>
+  <li>코드는 AI로 작성해도 됨. 단, 발표에서 코드의 모든 줄에 대해 질문함.</li>
+</ul>
+
+<h2>요구사항</h2>
+
+<h3>이론</h3>
+<ol>
+  <li>클러스터링이 무엇인지, 자율주행의 인지에서 왜 필요한지 설명하시오.</li>
+  <li>Euclidean Clustering, DBSCAN, Depth Clustering의 원리를 각각 설명하시오.</li>
+  <li>제공받은 LiDAR에서 거리에 따라 라바콘 하나에 찍히는 점의 개수와 간격이 어떻게 변하는지 계산하시오.</li>
+</ol>
+
+<h3>구현</h3>
+<ol start="4">
+  <li>입력 토픽을 직접 확인하고 필드 구성, 프레임당 점 개수, 발행 주기를 보고하시오.</li>
+  <li>세 알고리즘 중 하나를 선정하고, 나머지 둘과 비교하여 선정한 이유를 제시하시오.</li>
+  <li>선정한 알고리즘을 구현하고, 라바콘만 남기기 전과 후의 결과(RViz 화면)를 보이시오.</li>
+  <li>거리에 따라 점 간격이 달라지는 문제를 어떻게 처리했는지 설명하고, 가까운 물체와 먼 물체의 결과를 비교하시오.</li>
+  <li>묶은 물체 중 라바콘만 남기는 기준을 정하고, 그 근거를 제시하시오.</li>
+  <li>라바콘을 놓치는 경우와 다른 물체를 라바콘으로 남기는 경우를 각각 찾고, 그 원인을 설명하시오.</li>
+  <li>모든 파라미터를 설명하고, 그중 하나를 바꿔 가며 결과가 어떻게 변하는지 그래프로 보이시오.</li>
+</ol>
+
+<h3>패키지</h3>
+<ol start="11">
+  <li>모든 파라미터는 yaml 파일로 분리하고, launch 파일 하나로 지면 제거와 클러스터링이 함께 실행되게 하시오.</li>
+</ol>
+
+<h3>성능</h3>
+<ol start="12">
+  <li>raw points가 들어온 뒤 클러스터링 결과가 나올 때까지의 지연을 측정하고, 단계별로 나누어 보고하시오.</li>
+  <li>선정한 알고리즘의 연산량을 이론적으로 설명하고, 점 개수를 바꿔 가며 측정한 처리 시간과 비교하시오.</li>
+</ol>
+
+</body>
+</html>
