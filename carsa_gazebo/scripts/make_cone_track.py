@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """손으로 그린 경로를 라바콘 트랙 월드 파일로 만든다.
 
-  python3 make_cone_track.py                 # ../worlds/hand_drawn_track.world 를 새로 쓴다
+  python3 make_cone_track.py                 # ../worlds/full_track.world 를 새로 쓴다
   python3 make_cone_track.py --png out.png   # 위에서 내려다본 그림도 함께 저장한다
 
 크기, 도로 폭, 콘 간격을 바꾸려면 아래 설정값을 고치고 다시 실행한다.
-시작 위치가 달라지면 launch/hand_drawn_track.launch.py 의 spawn 값도 출력된 값으로 고친다.
+시작 위치가 달라지면 launch/full_track.launch.py 의 spawn 값도 출력된 값으로 고친다.
 필요한 패키지: numpy, scipy (그림은 matplotlib)
 """
 import argparse
@@ -144,8 +144,8 @@ def cone_sdf(name, x, y):
 
 
 def write_world(path, left, right):
-    """바닥, 조명, 물리 설정은 지금의 hand_drawn_track.world 의 앞부분을 그대로 쓰고 콘만 새로 넣는다."""
-    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../worlds/hand_drawn_track.world')
+    """바닥, 조명, 물리 설정은 지금의 full_track.world 의 앞부분을 그대로 쓰고 콘만 새로 넣는다."""
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../worlds/full_track.world')
     with open(base) as f:
         text = f.read()
     text = text[:text.index("    <model name='cone_left_000'>")]
@@ -188,7 +188,7 @@ def draw(path, drawn, center, left, right, start):
     ax.set_yticks(range(-50, 51, 10))
     ax.set_xlabel('x [m]')
     ax.set_ylabel('y [m]')
-    ax.set_title(f'hand_drawn_track.world   (1 px = {M_PER_PX} m, grid = 10 m)')
+    ax.set_title(f'full_track.world   (1 px = {M_PER_PX} m, grid = 10 m)')
     ax.legend(loc='lower left', fontsize=9)
     fig.savefig(path, dpi=130, bbox_inches='tight')
 
@@ -196,7 +196,7 @@ def draw(path, drawn, center, left, right, start):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(here, '../worlds/hand_drawn_track.world'))
+    ap.add_argument('--out', default=os.path.join(here, '../worlds/full_track.world'))
     ap.add_argument('--png')
     args = ap.parse_args()
 

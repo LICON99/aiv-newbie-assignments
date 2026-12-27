@@ -108,7 +108,7 @@ source install/setup.bash
 ## 4. Gazebo 실행 (컨테이너 안에서)
 
 ```bash
-ros2 launch carsa_gazebo hand_drawn_track.launch.py
+ros2 launch carsa_gazebo full_track.launch.py
 ```
 
 Gazebo와 RViz 창이 뜨고, 라바콘 트랙 위에 차량이 놓인다. 차량은 비상정지 상태로 시작한다.

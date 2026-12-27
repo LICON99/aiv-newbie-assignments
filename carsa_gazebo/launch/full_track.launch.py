@@ -1,6 +1,6 @@
-"""손으로 그린 경로대로 라바콘을 세운 트랙(hand_drawn_track.world)을 띄운다.
+"""손으로 그린 경로대로 라바콘을 세운 트랙(full_track.world)을 띄운다.
 
-  ros2 launch carsa_gazebo hand_drawn_track.launch.py
+  ros2 launch carsa_gazebo full_track.launch.py
 """
 
 from launch import LaunchDescription
@@ -30,7 +30,7 @@ def generate_launch_description():
 
             # World file
             'world_file': PathJoinSubstitution([
-                FindPackageShare('carsa_gazebo'), 'worlds', 'hand_drawn_track.world'
+                FindPackageShare('carsa_gazebo'), 'worlds', 'full_track.world'
             ]),
 
             # Spawn location

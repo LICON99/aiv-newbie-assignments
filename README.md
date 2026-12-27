@@ -65,7 +65,7 @@ source install/setup.bash
 ## 4. Gazebo 실행 (컨테이너 안에서)
 
 ```bash
-ros2 launch carsa_gazebo hand_drawn_track.launch.py
+ros2 launch carsa_gazebo full_track.launch.py
 ```
 
 Gazebo와 RViz 창이 뜨고, 라바콘 트랙 위에 차량이 놓인다. 새 터미널에서 `./docker/run.sh`로 다시 접속해 토픽을 확인한다.
@@ -78,7 +78,7 @@ ros2 topic hz /velodyne_points
 
 | launch 파일 | 맵 |
 |---|---|
-| `hand_drawn_track.launch.py` | 라바콘 트랙. 평지다 |
+| `full_track.launch.py` | 라바콘 트랙. 평지다 |
 | `ground_seg_test.launch.py` | 지면 제거 비교용. 과속방지턱, 오르막과 내리막, 울퉁불퉁한 지면, 옆으로 기운 경사면, 연석이 있다 |
 
 차량은 비상정지 상태로 시작한다. 제어 노드를 만든 뒤 아래 명령으로 출발시키고 멈춘다.
