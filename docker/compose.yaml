@@ -1,0 +1,52 @@
+# EV 자율주행 워크스페이스 - Humble 시뮬레이션 컨테이너
+# 직접 쓰기보다 docker/run.sh 로 실행하는 것을 권장한다 (화면 권한과 UID를 설정해 준다).
+name: ev-humble
+
+services:
+  ev:
+    image: ev-humble:cuda12.8
+    container_name: ev-humble
+    build:
+      context: ..                      # 프로젝트 루트 (rosdep이 package.xml을 읽는다)
+      dockerfile: docker/Dockerfile
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+
+    # GPU 연결 (PC에 nvidia-container-toolkit 필요)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    network_mode: host                 # ROS 2 통신과 X11 화면 출력을 단순하게
+    ipc: host                          # DDS 공유 메모리, Qt 화면 공유 메모리
+    stdin_open: true
+    tty: true
+
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all  # OpenGL(Gazebo, RViz)과 CUDA 모두 사용
+      # PC의 Jazzy 노드와 토픽이 섞이지 않도록 분리. 바꾸려면: ROS_DOMAIN_ID=0 ./docker/run.sh
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      # 월드 파일의 model://construction_cone 을 찾기 위한 경로
+      GAZEBO_MODEL_PATH: /home/aiv/ev-Autonomous-Vehicle-1-5/carsa_gazebo/models
+      GAZEBO_PLUGIN_PATH: /opt/ros/humble/lib
+
+    volumes:
+      # 프로젝트 폴더를 그대로 연결. PC에서 고친 코드가 바로 반영된다.
+      - ..:/home/aiv/ev-Autonomous-Vehicle-1-5
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Gazebo 모델 캐시 등을 컨테이너를 지워도 유지
+      - ev-humble-gazebo:/home/aiv/.gazebo
+
+    working_dir: /home/aiv/ev-Autonomous-Vehicle-1-5
+    command: bash
+
+volumes:
+  ev-humble-gazebo:

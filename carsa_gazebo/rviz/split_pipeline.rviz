@@ -1,0 +1,706 @@
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /1 Sensor1
+    - /2 Perception (velodyne_container)1
+    - /3 Planning (planning_container)1
+    - /3 Planning (planning_container)1/3-4 path_postprocessor_node1
+    - /4 Control (control_container)1
+    Splitter Ratio: 0.7
+  Tree Height: 560
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz_default_plugins/Grid
+    Color: 90; 90; 90
+    Enabled: true
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grid 1 m
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 50
+    Reference Frame: base_footprint
+    Value: true
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ''
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /erp42/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_footprint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_left_steering_hub:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        front_left_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_right_steering_hub:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        front_right_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rear_left_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rear_right_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        velodyne:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        velodyne_optical:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: T870
+      TF Prefix: ''
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz_default_plugins/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: false
+      Enabled: false
+      Keep: 1
+      Name: Odometry
+      Position Tolerance: 0.10000000149011612
+      Shape:
+        Alpha: 1
+        Axes Length: 1
+        Axes Radius: 0.10000000149011612
+        Color: 255; 25; 0
+        Head Length: 0.30000001192092896
+        Head Radius: 0.10000000149011612
+        Shaft Length: 1.5
+        Shaft Radius: 0.05000000074505806
+        Value: Arrow
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /erp42/odometry_ground_truth
+        Filter size: 10
+      Value: false
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+      Marker Scale: 0.5
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree: {}
+      Update Interval: 0
+      Value: false
+    Enabled: true
+    Name: 0 Vehicle
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 0.633344292640686
+        Min Value: -0.28708451986312866
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 130; 130; 130
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LiDAR raw  /velodyne_points
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 1
+      Size (m): 0.019999999552965164
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /velodyne_points
+        Filter size: 10
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Camera  /camera1/image_raw
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /camera1/image_raw
+      Value: true
+    Enabled: true
+    Name: 1 Sensor
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 0.633344292640686
+        Min Value: -0.28708451986312866
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 120; 90; 60
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: false
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: Ground  /patchworkpp/ground
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 2
+      Size (m): 0.019999999552965164
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /patchworkpp/ground
+        Filter size: 10
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: false
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 0.633344292640686
+        Min Value: -0.28708451986312866
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 160; 60
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: false
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: Nonground  /patchworkpp/nonground
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 2
+      Size (m): 0.019999999552965164
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /patchworkpp/nonground
+        Filter size: 10
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: false
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 0.633344292640686
+        Min Value: -0.28708451986312866
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: RGB8
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: Clusters  /pointcloud/clustered
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.019999999552965164
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /pointcloud/clustered
+        Filter size: 10
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: BBox  /perception/bboxes_marker
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /perception/bboxes_marker
+      Value: true
+    Enabled: true
+    Name: 2 Perception (velodyne_container)
+  - Class: rviz_common/Group
+    Displays:
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 60; 140; 255
+        Enabled: true
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.05
+        Name: Left chain
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/left_chain
+          Filter size: 10
+        Value: true
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 255; 170; 40
+        Enabled: true
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.05
+        Name: Right chain
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/right_chain
+          Filter size: 10
+        Value: true
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 30; 70; 130
+        Enabled: false
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.05
+        Name: Left chain (raw)
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/raw_left_chain
+          Filter size: 10
+        Value: false
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 130; 85; 20
+        Enabled: false
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.05
+        Name: Right chain (raw)
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/raw_right_chain
+          Filter size: 10
+        Value: false
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: true
+        Name: Seeds
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /chaining/debug/seeds
+        Value: true
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: true
+        Name: Lane points (camera)
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/lane_points
+        Value: true
+      Enabled: true
+      Name: 3-1 direction_chainer_node
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 0.45
+        Class: rviz_default_plugins/Map
+        Color Scheme: map
+        Draw Behind: true
+        Enabled: true
+        Name: Costmap  /planning/debug/costmap
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/costmap
+          Filter size: 10
+        Update Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/costmap_updates
+        Use Timestamp: false
+        Value: true
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: false
+        Name: Obstacle wall
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/obstacle_wall
+        Value: false
+      - Class: rviz_default_plugins/Marker
+        Enabled: false
+        Name: Center line
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/center_line
+          Filter size: 10
+        Value: false
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: true
+        Name: Goal
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/local_goal
+        Value: true
+      Enabled: true
+      Name: 3-2 costmap_generator_node
+    - Class: rviz_common/Group
+      Displays:
+      - Class: rviz_default_plugins/Marker
+        Enabled: true
+        Name: A* path (white)
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/raw_path
+          Filter size: 10
+        Value: true
+      Enabled: true
+      Name: 3-3 astar_planner_node
+    - Class: rviz_common/Group
+      Displays:
+      - Class: rviz_default_plugins/Marker
+        Enabled: false
+        Name: Pruned path (yellow)
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/pruned_path
+          Filter size: 10
+        Value: false
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: true
+        Name: Curvature over limit
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/debug/curvature
+        Value: true
+      - Class: rviz_default_plugins/Marker
+        Enabled: true
+        Name: FINAL PATH (green)  /planning/path
+        Namespaces: {}
+        Topic:
+          Depth: 5
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+          Value: /planning/path
+          Filter size: 10
+        Value: true
+      Enabled: true
+      Name: 3-4 path_postprocessor_node
+    Enabled: true
+    Name: 3 Planning (planning_container)
+  - Class: rviz_common/Group
+    Displays:
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Lookahead point
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /pp_debug/lookahead_point
+        Filter size: 10
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Pursuit arc
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /pp_debug/pursuit_arc
+        Filter size: 10
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Creep ROI
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /pp_debug/creep_roi
+        Filter size: 10
+      Value: true
+    Enabled: true
+    Name: 4 Control (control_container)
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+    Hide Inactive Objects: true
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.06853891909122467
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /initialpose
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /goal_pose
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 17.0
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 3.5
+        Y: 0.0
+        Z: 0.0
+      Focal Shape Fixed Size: false
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.95
+      Target Frame: base_link
+      Value: Orbit (rviz)
+      Yaw: 3.1416
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Camera  /camera1/image_raw:
+    collapsed: false
+  Width: 1500
+  Height: 950
+  X: 80
+  Y: 40
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001ae000003a5fc0200000002fb000000100044006900730070006c0061007900730100000011000002980000001700fffffffb0000003400430061006d00650072006100200020002f00630061006d0065007200610031002f0069006d006100670065005f00720061007701000002af000001070000001700ffffff00000428000003a500000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
