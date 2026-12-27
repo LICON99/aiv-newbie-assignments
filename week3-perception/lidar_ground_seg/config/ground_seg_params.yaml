@@ -1,0 +1,9 @@
+ground_seg_node:
+  ros__parameters:
+    # 실행할 알고리즘. 제공된 코드에는 z_threshold만 있다.
+    # 과제에서 ransac, patchworkpp를 추가한다.
+    algorithm: "z_threshold"
+
+    z_threshold:
+      # 이 높이보다 낮은 점을 지면으로 본다 [m]. 센서 좌표계 기준.
+      height: -0.60

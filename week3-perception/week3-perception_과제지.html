@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>3주차 과제 - LiDAR 지면 제거 전처리</title>
+<title>3주차 과제1 - Ground Segmentation</title>
 <style>
-  @page { size: A4; margin: 15mm 19mm 14mm; }
+  @page { size: A4; margin: 12mm 19mm 10mm; }
   * { box-sizing: border-box; }
   body { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; font-size: 10.2pt; line-height: 1.48; color: #1c1f23; margin: 0; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 7pt; }
@@ -19,7 +19,7 @@
   td:first-child { width: 19%; background: #f3f5f8; font-weight: 600; }
   ol { margin: 2pt 0; padding-left: 18pt; }
   ul { margin: 2pt 0; padding-left: 16pt; }
-  li { margin: 2.5pt 0; }
+  li { margin: 1.8pt 0; }
   ol.subq { list-style: none; margin: 1pt 0 0; padding-left: 4pt; }
   ol.subq > li::before { content: counters(list-item, "-") ". "; }
   svg text { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif; }
@@ -28,24 +28,25 @@
 <body>
 
 <div class="head">
-  <h1>3주차 과제 — LiDAR 지면 제거 전처리</h1>
+  <h1>3주차 과제1 — Ground Segmentation</h1>
   <img class="logo" src="../aiv_logo.png" alt="AIV">
 </div>
 
 <table>
   <tr><td>목표</td><td>LiDAR의 raw points를 입력받아 지면에 찍힌 점을 제거하고 물체의 점만 남긴다.</td></tr>
   <tr><td>입력 토픽</td><td><code>/velodyne_points</code></td></tr>
-  <tr><td>출력 토픽</td><td><code>/patchworkpp/nonground</code>, <code>/patchworkpp/ground</code></td></tr>
+  <tr><td>출력 토픽</td><td><code>/lidar/nonground</code>, <code>/lidar/ground</code></td></tr>
   <tr><td>패키지 이름</td><td><code>lidar_ground_seg</code></td></tr>
   <tr><td>제출 파일</td><td>① 보고서 PDF &nbsp;② 발표 PPT (보고서 내용을 발표용으로 정리) &nbsp;③ 패키지 소스 &nbsp;④ 시연 영상</td></tr>
 </table>
 
 <h2>전체 파이프라인</h2>
-<svg viewBox="0 -2 720 150" width="100%" style="display:block;margin:6pt 0 0"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#555"/></marker></defs><text x="188.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">인지</text><line x1="0" y1="130" x2="376" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="439.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">판단</text><line x1="404" y1="130" x2="474" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="529.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">제어</text><line x1="494" y1="130" x2="564" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="652.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">차량 인터페이스</text><line x1="584" y1="130" x2="720" y2="130" stroke="#c3cad3" stroke-width="1"/><rect x="0" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">LiDAR 드라이버</text><rect x="0" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">카메라 드라이버</text><line x1="82" y1="40" x2="97" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="82" y1="100" x2="97" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="98" y="22" width="82" height="36" rx="3" fill="#17406d" stroke="#17406d" stroke-width="1"/><text x="139.0" y="44.0" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">지면 제거</text><rect x="98" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="139.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">BEV 변환</text><line x1="180" y1="40" x2="195" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="180" y1="100" x2="195" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="196" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="237.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">클러스터링</text><rect x="196" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="237.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">차선 분할</text><line x1="278" y1="40" x2="293" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="278" y1="100" x2="293" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="294" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">BBox 생성</text><rect x="294" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="97.5" text-anchor="middle" font-size="11" fill="#1c1f23">차선</text><text x="335.0" y="110.5" text-anchor="middle" font-size="11" fill="#1c1f23">클러스터링</text><text x="139" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#17406d">이번 과제 ▼</text><path d="M376,40 H390 V62 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M376,100 H390 V78 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="404" y="46" width="70" height="48" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="439.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">경로 계획</text><line x1="474" y1="70" x2="493" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="494" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="529.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">제어</text><line x1="564" y1="70" x2="583" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="584" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="619.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">시리얼 브릿지</text><line x1="654" y1="70" x2="673" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="674" y="52" width="46" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="697.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">차량</text></svg>
+<svg viewBox="0 0 720 182" width="100%" style="display:block;margin:6pt 0 0"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#555"/></marker></defs><rect x="0" y="20" width="136" height="30" rx="15.0" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="68.0" y="38.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">VLP-16 / Gazebo LiDAR</text><path d="M136,35 L149,35" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="150" y="20" width="92" height="30" rx="3" fill="#17406d" stroke="#17406d" stroke-width="1"/><text x="196.0" y="38.6" text-anchor="middle" font-size="10.2" fill="#fff" font-weight="700">지면 제거</text><path d="M242,35 L255,35" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="256" y="20" width="92" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="302.0" y="38.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">클러스터링</text><path d="M348,35 L361,35" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="362" y="20" width="92" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="408.0" y="38.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">BBox 생성</text><rect x="0" y="62" width="136" height="30" rx="15.0" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="68.0" y="80.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">usb_cam / Gazebo camera</text><path d="M136,77 L149,77" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="150" y="62" width="92" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="196.0" y="80.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">bev_node</text><path d="M242,77 L255,77" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="256" y="62" width="118" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="315.0" y="80.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">yolo_instance_seg</text><path d="M374,77 L387,77" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="388" y="62" width="110" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="443.0" y="80.6" text-anchor="middle" font-size="10.2" fill="#1c1f23">yolo_lane_cluster</text><rect x="0" y="128" width="110" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="55.0" y="146.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">direction_chainer_node</text><path d="M110,143 L121,143" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="122" y="128" width="116" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="180.0" y="146.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">costmap_generator_node</text><path d="M238,143 L249,143" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="250" y="128" width="98" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="299.0" y="146.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">astar_planner_node</text><path d="M348,143 L359,143" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="360" y="128" width="122" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="421.0" y="146.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">path_postprocessor_node</text><path d="M482,143 L493,143" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="494" y="128" width="92" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="540.0" y="146.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">pp_controller_cpp</text><circle cx="540" cy="108" r="2.3" fill="#555"/><path d="M454,35 L540,35 L540,127" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M540,108 L40,108 L40,127" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M498,77 L512,77 L512,100 L80,100 L80,127" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="600" y="108" width="68" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="634.0" y="126.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">t870_serial</text><rect x="678" y="108" width="42" height="30" rx="15.0" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="699.0" y="126.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">T870</text><path d="M668,123 L677,123" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="600" y="148" width="68" height="30" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="634.0" y="166.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">erp42_gazebo</text><rect x="678" y="148" width="42" height="30" rx="15.0" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="699.0" y="166.6" text-anchor="middle" font-size="9.2" fill="#1c1f23">Gazebo</text><path d="M668,163 L677,163" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M586,143 H593" fill="none" stroke="#555" stroke-width="1.1"/><path d="M593,143 L593,123 L599,123" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M593,143 L593,163 L599,163" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><text x="196.0" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#17406d">이번 과제 ▼</text></svg>
 
 <h2>유의 사항</h2>
 <ul>
   <li>토픽 이름과 패키지 이름은 위 표를 그대로 따름. 다음 단계인 클러스터링이 이 출력 토픽을 입력으로 사용함.</li>
+  <li>제공된 <code>lidar_ground_seg</code> 패키지 위에 C++로 구현하고, 폴더 구성과 인터페이스는 바꾸지 않음.</li>
   <li>출력 메시지의 타입과 <code>header</code>는 입력과 동일하게 유지함.</li>
   <li>코드는 AI로 작성해도 됨. 단, 발표에서 코드의 모든 줄에 대해 질문함.</li>
 </ul>
@@ -55,7 +56,7 @@
 <h3>이론</h3>
 <ol>
   <li>LiDAR 센서의 거리 측정 원리를 설명하시오.</li>
-  <li>제공받은 LiDAR의 사양을 조사하고, 각 채널이 지면에 닿는 거리를 계산하시오.</li>
+  <li>Gazebo 차량에 장착된 LiDAR의 사양을 조사하고, 각 채널이 지면에 닿는 거리를 계산하시오.</li>
   <li>입력 토픽의 메시지 타입과 그 구조를 설명하시오.</li>
 </ol>
 
@@ -66,19 +67,20 @@
       <li>QoS의 종류에 대해 설명하시오.</li>
     </ol>
   </li>
-  <li>z-threshold, RANSAC, Patchwork++를 모두 적용하고, 각 알고리즘의 원리와 결과(RViz 화면)를 비교하시오.</li>
-  <li>세 알고리즘 중 하나를 선정하고, 선정한 이유를 제시하시오.</li>
+  <li>제공된 z-threshold를 실행하고, 노드의 코드가 입력 토픽을 받아 출력 토픽을 내기까지의 흐름을 설명하시오.</li>
+  <li>RANSAC과 Patchwork++(공개된 코드 사용)를 <code>GroundSegmenter</code> 인터페이스에 맞춰 추가하시오.</li>
+  <li>세 알고리즘의 원리와 결과(RViz 화면)를 비교하고, 하나를 선정하여 그 이유를 제시하시오.</li>
   <li>선정한 알고리즘의 파라미터를 모두 설명하고, 그중 하나를 바꿔 가며 결과가 어떻게 변하는지 그래프로 보이시오.</li>
 </ol>
 
 <h3>패키지</h3>
-<ol start="8">
-  <li><code>package.xml</code>과 <code>CMakeLists.txt</code>를 작성하고, 각 항목이 왜 필요한지 설명하시오.</li>
-  <li>모든 파라미터는 yaml 파일로 분리하고, launch 파일 하나로 실행되게 하시오.</li>
+<ol start="9">
+  <li>제공된 <code>package.xml</code>, <code>CMakeLists.txt</code>, launch 파일의 각 항목을 설명하시오.</li>
+  <li>추가한 알고리즘의 파라미터를 yaml에 두고, <code>algorithm</code> 값만 바꿔 세 알고리즘이 실행되게 하시오.</li>
 </ol>
 
 <h3>성능</h3>
-<ol start="10">
+<ol start="11">
   <li>입력 토픽과 출력 토픽의 발행 주기와 지연을 각각 측정하고, 차이가 나는 이유를 설명하시오.</li>
   <li>노드의 처리 시간이 길어질 때 출력 토픽의 주기와 지연이 어떻게 변하는지 실험으로 보이고, 그 이유를 설명하시오.</li>
   <li>선정한 알고리즘의 연산량을 이론적으로 설명하고, 실제 측정한 처리 시간과 비교하시오.</li>
