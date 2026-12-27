@@ -7,8 +7,6 @@
 
 <a href="교육%20계획서.pdf"><img src="assets/curriculum_plan.png" alt="교육 계획서: 주차별 진도표와 파이프라인" width="100%"></a>
 
-교육 계획서 (주차별 진도표와 파이프라인). 그림을 누르면 [PDF](<교육 계획서.pdf>)가 열린다.
-
 <img width="1853" height="1026" alt="Screenshot from 2026-12-28 02-36-17" src="https://github.com/user-attachments/assets/d39b69b8-7547-4402-a04d-6e6ce9f8d78f" />
 
 
