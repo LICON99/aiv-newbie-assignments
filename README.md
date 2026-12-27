@@ -6,40 +6,7 @@ LiDAR의 raw points(`/velodyne_points`)에서 지면에 찍힌 점을 제거하�
 | 파일 | 내용 |
 |---|---|
 | [3주차 과제1_ground segmentation.pdf](<3주차 과제1_ground segmentation.pdf>) | 과제지. 먼저 읽는다 |
-| [3주차 과제1_ground segmentation_해설.pdf](<3주차 과제1_ground segmentation_해설.pdf>) | 해설 |
 | [lidar_ground_seg/](lidar_ground_seg/) | 제공 코드. 패키지 뼈대와 예시 알고리즘 z-threshold |
-
-## 시작하는 방법
-
-[`main` 브랜치](https://github.com/LICON99/aiv-newbie-assignments/tree/main)의 베이스 워크스페이스(Gazebo 시뮬레이션)를 먼저 받아 실행해 둔다. 그 워크스페이스 폴더 안에서 이 브랜치의 제공 코드를 가져온다.
-
-```bash
-git fetch origin week3-perception_LiDAR_ground_seg
-```
-
-```bash
-git checkout FETCH_HEAD -- lidar_ground_seg
-```
-
-워크스페이스에 `lidar_ground_seg/` 폴더가 생긴다. 컨테이너 안에서 빌드하고 실행한다.
-
-```bash
-colcon build --symlink-install --packages-select lidar_ground_seg
-```
-
-```bash
-source install/setup.bash
-```
-
-```bash
-ros2 launch carsa_gazebo ground_seg_test.launch.py
-```
-
-```bash
-ros2 launch lidar_ground_seg ground_seg.launch.py
-```
-
-패키지의 구성과 알고리즘을 추가하는 방법은 [lidar_ground_seg/README.md](lidar_ground_seg/README.md)에 있다.
 
 ## 제출 방법
 
