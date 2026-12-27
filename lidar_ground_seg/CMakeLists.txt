@@ -46,5 +46,7 @@ install(TARGETS ground_segmenters ground_seg_component
 )
 install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
+# 결과를 저장하고 그래프로 그리는 스크립트. `ros2 run lidar_ground_seg save_frame.py` 로 실행한다.
+install(PROGRAMS scripts/save_frame.py scripts/plot_frame.py DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
