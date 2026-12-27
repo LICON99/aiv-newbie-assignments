@@ -35,7 +35,7 @@ services:
       # PC의 Jazzy 노드와 토픽이 섞이지 않도록 분리. 바꾸려면: ROS_DOMAIN_ID=0 ./docker/run.sh
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
       # 월드 파일의 model://construction_cone 을 찾기 위한 경로
-      GAZEBO_MODEL_PATH: /home/aiv/ev-Autonomous-Vehicle-1-5/carsa_gazebo/models
+      GAZEBO_MODEL_PATH: /home/aiv/ev-Autonomous-Vehicle-1-5/gazebo/models
       GAZEBO_PLUGIN_PATH: /opt/ros/humble/lib
 
     volumes:

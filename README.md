@@ -19,7 +19,7 @@ Gazebo 시뮬레이션과 그 실행 환경(Docker)만 들어 있고, 자율주�
 | 폴더 | 내용 |
 |---|---|
 | `docker/` | Ubuntu 22.04 + ROS 2 Humble + Gazebo Classic 11 실행 환경 |
-| `carsa_gazebo/` | Gazebo 월드(라바콘 트랙), 차량과 센서 모델, RViz 설정 |
+| `gazebo/` | Gazebo 월드(라바콘 트랙), 차량과 센서 모델, RViz 설정 |
 | `erp42_ros/src/` | Gazebo 차량 연결(`erp42_gazebo`), 차량 모델(`erp42_description`), 메시지(`erp42_msgs`) 등 |
 
 시뮬레이션이 내보내는 것과 받는 것:
