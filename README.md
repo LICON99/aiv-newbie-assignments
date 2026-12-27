@@ -8,8 +8,6 @@ LiDAR의 raw points(`/velodyne_points`)에서 지면에 찍힌 점을 제거하�
 | [3주차 과제1_ground segmentation.pdf](<3주차 과제1_ground segmentation.pdf>) | 과제지. 먼저 읽는다 |
 | [lidar_ground_seg/](lidar_ground_seg/) | 제공 코드. 패키지 뼈대와 예시 알고리즘 z-threshold |
 
-## 과제지
-
 <a href="3주차%20과제1_ground%20segmentation.pdf"><img src="assets/task1_page-1.png" alt="3주차 과제1 과제지 1쪽" width="100%"></a>
 
 <a href="3주차%20과제1_ground%20segmentation.pdf"><img src="assets/task1_page-2.png" alt="3주차 과제1 과제지 2쪽" width="100%"></a>
