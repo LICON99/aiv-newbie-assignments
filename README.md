@@ -1,4 +1,9 @@
-<p align="right"><img src="docs/aiv_logo.png" alt="AIV" width="180"></p>
+<p align="right">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/aiv_logo_white.png">
+    <img src="docs/aiv_logo.png" alt="AIV" width="180">
+  </picture>
+</p>
 
 # AIV 신입 커리큘럼 — 베이스 워크스페이스 (Gazebo 시뮬레이션)
 
