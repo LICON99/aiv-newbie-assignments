@@ -74,6 +74,14 @@ Gazebo와 RViz 창이 뜨고, 라바콘 트랙 위에 차량이 놓인다. 새 �
 ros2 topic hz /velodyne_points
 ```
 
+맵은 launch 파일로 고른다.
+
+| launch 파일 | 맵 |
+|---|---|
+| `hand_drawn_track.launch.py` | 라바콘 트랙. 평지다 |
+| `ground_seg_test.launch.py` | 지면 제거 비교용. 과속방지턱, 오르막과 내리막, 울퉁불퉁한 지면, 옆으로 기운 경사면, 연석이 있다 |
+| `empty.launch.py` | 라바콘 두 줄로 된 짧은 주행로 |
+
 차량은 비상정지 상태로 시작한다. 제어 노드를 만든 뒤 아래 명령으로 출발시키고 멈춘다.
 
 ```bash

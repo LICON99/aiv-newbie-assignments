@@ -1,0 +1,1537 @@
+<?xml version="1.0" ?>
+<!-- scripts/make_ground_seg_test.py 가 만든 파일이다. 직접 고치지 말고 스크립트의 설정값을 바꿔 다시 만든다. -->
+<sdf version="1.6">
+
+  <world name="ground_seg_test">
+
+    <!-- State services/topics publisher (WorldPlugin) -->
+    <plugin name="gazebo_ros_properties" filename="libgazebo_ros_properties.so">
+      <ros>
+        <namespace>/erp42</namespace>
+      </ros>
+    </plugin>
+
+    <!-- 바닥과 해. 다른 월드처럼 파일 안에 직접 넣었다 -->
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <contact>
+              <collide_bitmask>65535</collide_bitmask>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1.0</ambient>
+      <shadows>false</shadows>
+    </scene>
+
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>37.238973</latitude_deg>
+      <longitude_deg>126.7729942</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>180</heading_deg>
+    </spherical_coordinates>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <model name='ramp_up'>
+      <static>1</static>
+      <pose>12.0105 0.0000 0.4261 0.0000 -0.1047 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>10.0551 6.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>10.0551 6.0000 0.2000</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='plateau'>
+      <static>1</static>
+      <pose>20.0000 0.0000 0.5255 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>6.0000 6.0000 1.0510</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>6.0000 6.0000 1.0510</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='ramp_down'>
+      <static>1</static>
+      <pose>27.9895 0.0000 0.4261 0.0000 0.1047 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>10.0551 6.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>10.0551 6.0000 0.2000</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_1'>
+      <static>1</static>
+      <pose>8.5000 3.0000 0.0526 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_1'>
+      <static>1</static>
+      <pose>31.5000 3.0000 0.0526 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_2'>
+      <static>1</static>
+      <pose>9.5000 3.0000 0.1051 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_2'>
+      <static>1</static>
+      <pose>30.5000 3.0000 0.1051 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_3'>
+      <static>1</static>
+      <pose>10.5000 3.0000 0.1577 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_3'>
+      <static>1</static>
+      <pose>29.5000 3.0000 0.1577 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_4'>
+      <static>1</static>
+      <pose>11.5000 3.0000 0.2102 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_4'>
+      <static>1</static>
+      <pose>28.5000 3.0000 0.2102 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_5'>
+      <static>1</static>
+      <pose>12.5000 3.0000 0.2628 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_5'>
+      <static>1</static>
+      <pose>27.5000 3.0000 0.2628 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_6'>
+      <static>1</static>
+      <pose>13.5000 3.0000 0.3153 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_6'>
+      <static>1</static>
+      <pose>26.5000 3.0000 0.3153 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_7'>
+      <static>1</static>
+      <pose>14.5000 3.0000 0.3679 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_7'>
+      <static>1</static>
+      <pose>25.5000 3.0000 0.3679 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_8'>
+      <static>1</static>
+      <pose>15.5000 3.0000 0.4204 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_8'>
+      <static>1</static>
+      <pose>24.5000 3.0000 0.4204 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_l_9'>
+      <static>1</static>
+      <pose>16.5000 3.0000 0.4730 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_l_9'>
+      <static>1</static>
+      <pose>23.5000 3.0000 0.4730 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_1'>
+      <static>1</static>
+      <pose>8.5000 -3.0000 0.0526 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_1'>
+      <static>1</static>
+      <pose>31.5000 -3.0000 0.0526 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.1051</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_2'>
+      <static>1</static>
+      <pose>9.5000 -3.0000 0.1051 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_2'>
+      <static>1</static>
+      <pose>30.5000 -3.0000 0.1051 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.2102</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_3'>
+      <static>1</static>
+      <pose>10.5000 -3.0000 0.1577 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_3'>
+      <static>1</static>
+      <pose>29.5000 -3.0000 0.1577 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.3153</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_4'>
+      <static>1</static>
+      <pose>11.5000 -3.0000 0.2102 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_4'>
+      <static>1</static>
+      <pose>28.5000 -3.0000 0.2102 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.4204</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_5'>
+      <static>1</static>
+      <pose>12.5000 -3.0000 0.2628 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_5'>
+      <static>1</static>
+      <pose>27.5000 -3.0000 0.2628 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.5255</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_6'>
+      <static>1</static>
+      <pose>13.5000 -3.0000 0.3153 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_6'>
+      <static>1</static>
+      <pose>26.5000 -3.0000 0.3153 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.6306</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_7'>
+      <static>1</static>
+      <pose>14.5000 -3.0000 0.3679 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_7'>
+      <static>1</static>
+      <pose>25.5000 -3.0000 0.3679 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.7357</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_8'>
+      <static>1</static>
+      <pose>15.5000 -3.0000 0.4204 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_8'>
+      <static>1</static>
+      <pose>24.5000 -3.0000 0.4204 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.8408</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_up_r_9'>
+      <static>1</static>
+      <pose>16.5000 -3.0000 0.4730 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='skirt_down_r_9'>
+      <static>1</static>
+      <pose>23.5000 -3.0000 0.4730 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.0000 0.0500 0.9459</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='speed_bump_0'>
+      <static>1</static>
+      <pose>4.3000 0.0000 0.0180 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>0.2000 6.0000 0.0360</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.2000 6.0000 0.0360</size></box></geometry>
+          <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='speed_bump_1'>
+      <static>1</static>
+      <pose>4.5000 0.0000 0.0300 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>0.2000 6.0000 0.0600</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.2000 6.0000 0.0600</size></box></geometry>
+          <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='speed_bump_2'>
+      <static>1</static>
+      <pose>4.7000 0.0000 0.0180 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>0.2000 6.0000 0.0360</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.2000 6.0000 0.0360</size></box></geometry>
+          <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_0_0'>
+      <static>1</static>
+      <pose>3.0000 5.0000 -0.0055 -0.0609 0.0263 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_0_1'>
+      <static>1</static>
+      <pose>3.0000 7.0000 -0.0633 0.0063 -0.0234 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_0_2'>
+      <static>1</static>
+      <pose>3.0000 9.0000 -0.0667 0.0013 -0.0807 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_0_3'>
+      <static>1</static>
+      <pose>3.0000 11.0000 0.0197 -0.0751 -0.0714 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_1_0'>
+      <static>1</static>
+      <pose>5.0000 5.0000 0.0176 0.0570 -0.0657 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_1_1'>
+      <static>1</static>
+      <pose>5.0000 7.0000 -0.0287 0.0222 0.0781 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_1_2'>
+      <static>1</static>
+      <pose>5.0000 9.0000 0.0527 -0.0180 0.0831 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_1_3'>
+      <static>1</static>
+      <pose>5.0000 11.0000 -0.0693 0.0626 -0.0367 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_2_0'>
+      <static>1</static>
+      <pose>7.0000 5.0000 -0.0468 -0.0667 -0.0334 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_2_1'>
+      <static>1</static>
+      <pose>7.0000 7.0000 0.1077 -0.0557 0.0142 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_2_2'>
+      <static>1</static>
+      <pose>7.0000 9.0000 0.0670 -0.0223 0.0083 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_2_3'>
+      <static>1</static>
+      <pose>7.0000 11.0000 -0.0656 -0.0769 -0.0513 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_3_0'>
+      <static>1</static>
+      <pose>9.0000 5.0000 0.0765 -0.0126 -0.0324 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_3_1'>
+      <static>1</static>
+      <pose>9.0000 7.0000 0.0547 -0.0082 -0.0349 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_3_2'>
+      <static>1</static>
+      <pose>9.0000 9.0000 0.1027 0.0347 -0.0447 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_3_3'>
+      <static>1</static>
+      <pose>9.0000 11.0000 0.0521 0.0044 0.0655 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_4_0'>
+      <static>1</static>
+      <pose>11.0000 5.0000 0.0878 -0.0370 0.0838 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_4_1'>
+      <static>1</static>
+      <pose>11.0000 7.0000 -0.0528 -0.0143 0.0449 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_4_2'>
+      <static>1</static>
+      <pose>11.0000 9.0000 -0.0450 -0.0019 -0.0804 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_4_3'>
+      <static>1</static>
+      <pose>11.0000 11.0000 0.0737 0.0462 0.0127 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_5_0'>
+      <static>1</static>
+      <pose>13.0000 5.0000 0.1214 -0.0325 0.0341 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_5_1'>
+      <static>1</static>
+      <pose>13.0000 7.0000 0.0567 0.0139 -0.0076 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_5_2'>
+      <static>1</static>
+      <pose>13.0000 9.0000 0.1132 0.0776 -0.0045 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_5_3'>
+      <static>1</static>
+      <pose>13.0000 11.0000 0.0728 -0.0767 0.0352 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_6_0'>
+      <static>1</static>
+      <pose>15.0000 5.0000 0.0688 0.0861 0.0562 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_6_1'>
+      <static>1</static>
+      <pose>15.0000 7.0000 -0.0145 -0.0199 0.0294 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_6_2'>
+      <static>1</static>
+      <pose>15.0000 9.0000 -0.0748 -0.0067 -0.0579 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_6_3'>
+      <static>1</static>
+      <pose>15.0000 11.0000 -0.0531 -0.0770 0.0468 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_7_0'>
+      <static>1</static>
+      <pose>17.0000 5.0000 -0.0503 -0.0440 -0.0190 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_7_1'>
+      <static>1</static>
+      <pose>17.0000 7.0000 0.1204 -0.0732 -0.0089 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_7_2'>
+      <static>1</static>
+      <pose>17.0000 9.0000 0.0464 0.0669 0.0557 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_7_3'>
+      <static>1</static>
+      <pose>17.0000 11.0000 0.1187 -0.0387 -0.0148 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_8_0'>
+      <static>1</static>
+      <pose>19.0000 5.0000 0.0025 0.0671 0.0799 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_8_1'>
+      <static>1</static>
+      <pose>19.0000 7.0000 -0.0453 -0.0565 -0.0468 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_8_2'>
+      <static>1</static>
+      <pose>19.0000 9.0000 -0.0263 -0.0026 0.0156 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_8_3'>
+      <static>1</static>
+      <pose>19.0000 11.0000 -0.0196 -0.0866 -0.0141 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_9_0'>
+      <static>1</static>
+      <pose>21.0000 5.0000 0.0049 0.0116 0.0791 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_9_1'>
+      <static>1</static>
+      <pose>21.0000 7.0000 0.0788 0.0027 0.0205 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_9_2'>
+      <static>1</static>
+      <pose>21.0000 9.0000 0.0755 -0.0778 0.0697 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='rough_9_3'>
+      <static>1</static>
+      <pose>21.0000 11.0000 0.0994 0.0654 0.0520 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>2.1600 2.1600 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='bank'>
+      <static>1</static>
+      <pose>12.0000 -8.5139 0.3929 -0.1396 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>20.0000 7.0688 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>20.0000 7.0688 0.2000</size></box></geometry>
+          <material><ambient>0.45 0.55 0.40 1</ambient><diffuse>0.45 0.55 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='curb'>
+      <static>1</static>
+      <pose>12.0000 -4.0000 0.0750 0.0000 0.0000 0.0000</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>20.0000 0.3000 0.1500</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>20.0000 0.3000 0.1500</size></box></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name='cone_road_0'>
+      <static>1</static>
+      <pose>3.000 -2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_1'>
+      <static>1</static>
+      <pose>3.000 2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_2'>
+      <static>1</static>
+      <pose>6.000 -2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_3'>
+      <static>1</static>
+      <pose>6.000 2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_4'>
+      <static>1</static>
+      <pose>9.000 -2.000 0.210 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_5'>
+      <static>1</static>
+      <pose>9.000 2.000 0.210 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_6'>
+      <static>1</static>
+      <pose>12.000 -2.000 0.526 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_7'>
+      <static>1</static>
+      <pose>12.000 2.000 0.526 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_8'>
+      <static>1</static>
+      <pose>15.000 -2.000 0.841 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_9'>
+      <static>1</static>
+      <pose>15.000 2.000 0.841 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_10'>
+      <static>1</static>
+      <pose>18.000 -2.000 1.051 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_11'>
+      <static>1</static>
+      <pose>18.000 2.000 1.051 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_12'>
+      <static>1</static>
+      <pose>21.000 -2.000 1.051 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_13'>
+      <static>1</static>
+      <pose>21.000 2.000 1.051 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_14'>
+      <static>1</static>
+      <pose>24.000 -2.000 0.946 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_15'>
+      <static>1</static>
+      <pose>24.000 2.000 0.946 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_16'>
+      <static>1</static>
+      <pose>27.000 -2.000 0.631 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_17'>
+      <static>1</static>
+      <pose>27.000 2.000 0.631 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_18'>
+      <static>1</static>
+      <pose>30.000 -2.000 0.315 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_19'>
+      <static>1</static>
+      <pose>30.000 2.000 0.315 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_20'>
+      <static>1</static>
+      <pose>33.000 -2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_21'>
+      <static>1</static>
+      <pose>33.000 2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_22'>
+      <static>1</static>
+      <pose>36.000 -2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_road_23'>
+      <static>1</static>
+      <pose>36.000 2.000 0.000 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_rough_0'>
+      <static>1</static>
+      <pose>5.000 7.000 0.071 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_rough_1'>
+      <static>1</static>
+      <pose>9.000 9.000 0.203 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_rough_2'>
+      <static>1</static>
+      <pose>13.000 7.000 0.157 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_rough_3'>
+      <static>1</static>
+      <pose>17.000 9.000 0.146 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_rough_4'>
+      <static>1</static>
+      <pose>19.000 5.000 0.103 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_bank_0'>
+      <static>1</static>
+      <pose>6.000 -7.000 0.281 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_bank_1'>
+      <static>1</static>
+      <pose>12.000 -9.000 0.562 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+    <model name='cone_bank_2'>
+      <static>1</static>
+      <pose>18.000 -7.000 0.281 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></collision>
+        <visual name='visual'><geometry><mesh><scale>10 10 10</scale><uri>model://construction_cone/meshes/construction_cone.dae</uri></mesh></geometry></visual>
+      </link>
+    </model>
+
+  </world>
+
+</sdf>
