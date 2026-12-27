@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """과제지 HTML의 각 문제 바로 밑에 답안을 끼워 넣어 해설지(HTML + PDF)를 만든다.
 
-사용법:  python3 build_key.py week1 "1주차_LiDAR_지면제거_해설(운영진용).pdf"
-입력:    week1/week1_과제지.html (문제), week1/week1_답안.html (<!-- Q:번호 --> 아래에 답안)
-출력:    week1/week1_해설.html, week1/ 안에 지정한 PDF
+사용법:  python3 build_key.py week3-perception "1주차_LiDAR_지면제거_해설(운영진용).pdf"
+입력:    week3-perception/week3-perception_과제지.html (문제), week3-perception/week3-perception_답안.html (<!-- Q:번호 --> 아래에 답안)
+출력:    week3-perception/week3-perception_해설.html, week3-perception/ 안에 지정한 PDF
 주차마다 weekN/ 폴더를 하나씩 둔다. 로고는 저장소 최상위의 aiv_logo.png를 함께 쓴다.
 과제지 문구를 고친 뒤 다시 실행하면 해설지의 문제 문구도 따라 바뀐다.
 """
@@ -115,5 +115,5 @@ def build(week, pdf_name):
 
 
 if __name__ == "__main__":
-    wk = sys.argv[1] if len(sys.argv) > 1 else "week1"
+    wk = sys.argv[1] if len(sys.argv) > 1 else "week3-perception"
     build(wk, sys.argv[2] if len(sys.argv) > 2 else f"{wk}_해설.pdf")

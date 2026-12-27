@@ -63,13 +63,13 @@
 과제지 PDF 만들기 (Chrome 필요. Ubuntu에서는 앞의 경로 대신 `google-chrome`):
 
 ```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="week1/1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week1/week1_과제지.html"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="week3-perception/1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week3-perception/week3-perception_과제지.html"
 ```
 
 해설지 PDF 만들기:
 
 ```bash
-python3 build_key.py week1 "1주차_LiDAR_지면제거_해설(운영진용).pdf"
+python3 build_key.py week3-perception "1주차_LiDAR_지면제거_해설(운영진용).pdf"
 ```
 
 - 과제지를 고친 뒤에는 두 PDF를 모두 다시 만들고, 과제지가 1쪽인지 확인한다. 넘치면 여백·글자 크기를 조정한다.
