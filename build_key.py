@@ -7,14 +7,28 @@
 과제지 문구를 고친 뒤 다시 실행하면 해설지의 문제 문구도 따라 바뀐다.
 """
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def find_chrome():
+    """macOS의 기본 설치 경로를 먼저 보고, 없으면 PATH에서 찾는다(Linux 등)."""
+    if Path(MAC_CHROME).exists():
+        return MAC_CHROME
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        found = shutil.which(name)
+        if found:
+            return found
+    sys.exit("Chrome을 찾지 못했습니다. Chrome 또는 Chromium을 설치하세요.")
+
+
 KEY_CSS = """
   @page { size: A4; margin: 15mm 19mm 16mm;
-    @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #777; font-family: "Apple SD Gothic Neo", sans-serif; } }
+    @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #777; font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif; } }
   .badge { font-size: 9pt; font-weight: 700; color: #fff; background: #a35a00; border-radius: 2pt; padding: 1pt 5pt; margin-left: 6pt; vertical-align: middle; letter-spacing: 0; }
   h3 { break-after: avoid; }
   ol > li { font-weight: 600; }
@@ -89,7 +103,7 @@ def build(week, pdf_name):
     html = re.sub(r"(<title>)(\d+주차) 과제", r"\1\2 해설", html, count=1)
     key_html = here / f"{week}_해설.html"
     key_html.write_text(html, encoding="utf-8")
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+    subprocess.run([find_chrome(), "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={here / pdf_name}", key_html.as_uri()],
                    check=True, stderr=subprocess.DEVNULL)
     unused = sorted(set(answers) - used)

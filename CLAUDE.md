@@ -58,7 +58,7 @@
 | `build_key.py` | 과제지와 답안을 합쳐 `weekN_해설.html`과 해설 PDF를 만든다. 답안이 없는 문제는 빨간 상자로 표시된다. |
 | `aiv_logo.png` | 로고 |
 
-과제지 PDF 만들기 (macOS, Chrome 필요):
+과제지 PDF 만들기 (Chrome 필요. Ubuntu에서는 앞의 경로 대신 `google-chrome`):
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week1_과제지.html"
@@ -72,7 +72,8 @@ python3 build_key.py week1 "1주차_LiDAR_지면제거_해설(운영진용).pdf"
 
 - 과제지를 고친 뒤에는 두 PDF를 모두 다시 만들고, 과제지가 1쪽인지 확인한다. 넘치면 여백·글자 크기를 조정한다.
 - PDF는 이미지로 뽑아 눈으로 검수한다. 축소 이미지만 보면 로고 잘림 같은 문제를 놓친다.
-- `build_key.py`는 macOS의 Chrome 경로와 Apple SD Gothic Neo 폰트를 전제로 한다. 다른 OS에서는 경로와 폰트를 바꿔야 한다.
+- `build_key.py`는 macOS의 Chrome 경로를 먼저 보고, 없으면 PATH의 `google-chrome`/`chromium`을 쓴다.
+- 폰트는 macOS에서 Apple SD Gothic Neo, Ubuntu에서 나눔바른고딕(`fonts-nanum`)을 쓴다. Ubuntu에서 Noto Sans CJK KR로 떨어지면 글자 폭이 넓어 과제지가 2쪽으로 넘친다.
 
 ## 아직 정해지지 않은 것
 
