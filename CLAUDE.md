@@ -63,13 +63,13 @@
 과제지 PDF 만들기 (Chrome 필요. Ubuntu에서는 앞의 경로 대신 `google-chrome`):
 
 ```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="week3-perception/1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week3-perception/week3-perception_과제지.html"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="week3-perception/3주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week3-perception/week3-perception_과제지.html"
 ```
 
 해설지 PDF 만들기:
 
 ```bash
-python3 build_key.py week3-perception "1주차_LiDAR_지면제거_해설(운영진용).pdf"
+python3 build_key.py week3-perception "3주차_LiDAR_지면제거_해설(운영진용).pdf"
 ```
 
 - 과제지를 고친 뒤에는 두 PDF를 모두 다시 만들고, 과제지가 1쪽인지 확인한다. 넘치면 여백·글자 크기를 조정한다.
@@ -82,8 +82,8 @@ python3 build_key.py week3-perception "1주차_LiDAR_지면제거_해설(운영�
 - 구현 언어(C++ / Python). 과제지에는 적지 않았다.
 - 트랙 표시 방식(콘 / 차선 테이프). 카메라 차선 과제의 실차 활용 여부가 여기에 달려 있다.
 - GPS·IMU 포함 여부. 기준 파이프라인은 `base_link` 상대 좌표만 쓰며 측위가 없다.
-- 지급할 LiDAR 모델과 장착 높이. 1주차 2번 답안은 VLP-16, 높이 0.90 m·0.73 m 두 경우로 적어 두었다.
-- 공용 rosbag 유무. 1주차 답안의 기대값은 실제 데이터로 검증하지 않았다.
+- 지급할 LiDAR 모델과 장착 높이. 3주차 2번 답안은 VLP-16, 높이 0.90 m·0.73 m 두 경우로 적어 두었다.
+- 공용 rosbag 유무. 3주차 답안의 기대값은 실제 데이터로 검증하지 않았다.
 - 2주차 이후 과제지와 0주차 과제지는 아직 만들지 않았다.
 
 ## 저장소 주의

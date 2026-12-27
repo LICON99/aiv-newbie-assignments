@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """과제지 HTML의 각 문제 바로 밑에 답안을 끼워 넣어 해설지(HTML + PDF)를 만든다.
 
-사용법:  python3 build_key.py week3-perception "1주차_LiDAR_지면제거_해설(운영진용).pdf"
+사용법:  python3 build_key.py week3-perception "3주차_LiDAR_지면제거_해설(운영진용).pdf"
 입력:    week3-perception/week3-perception_과제지.html (문제), week3-perception/week3-perception_답안.html (<!-- Q:번호 --> 아래에 답안)
 출력:    week3-perception/week3-perception_해설.html, week3-perception/ 안에 지정한 PDF
 주차마다 weekN/ 폴더를 하나씩 둔다. 로고는 저장소 최상위의 aiv_logo.png를 함께 쓴다.
