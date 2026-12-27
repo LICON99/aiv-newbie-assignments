@@ -1,83 +1,7 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<title>1주차 해설 - LiDAR 지면 제거 전처리</title>
-<style>
-  
-  * { box-sizing: border-box; }
-  body { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; font-size: 10.2pt; line-height: 1.48; color: #1c1f23; margin: 0; }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 7pt; }
-  .logo { height: 15mm; }
-  h1 { font-size: 18pt; margin: 0 0 2pt; letter-spacing: -0.3pt; }
-  .sub { color: #555; font-size: 9.5pt; margin-bottom: 12pt; }
-  h2 { font-size: 11.5pt; margin: 11pt 0 4pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #17406d; color: #17406d; }
-  h3 { font-size: 10pt; margin: 6pt 0 1pt; color: #444; }
-  code { font-family: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; background: #eef1f5; padding: 0.5pt 3pt; border-radius: 2pt; }
-  table { border-collapse: collapse; width: 100%; margin: 0; }
-  td { border: 0.6pt solid #b9c0c9; padding: 2.5pt 7pt; vertical-align: top; }
-  td:first-child { width: 19%; background: #f3f5f8; font-weight: 600; }
-  ol { margin: 2pt 0; padding-left: 18pt; }
-  ul { margin: 2pt 0; padding-left: 16pt; }
-  li { margin: 2.5pt 0; }
-  ol.subq { list-style: none; margin: 1pt 0 0; padding-left: 4pt; }
-  ol.subq > li::before { content: counters(list-item, "-") ". "; }
-  svg text { font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif; }
+<!-- 3주차 답안 원본. "Q:번호" 주석 아래에 그 문제의 답안을 적는다.
+     build_key.py가 week3-perception_과제지.html의 각 문제 바로 밑에 이 답안을 끼워 넣어 해설지를 만든다. -->
 
-  @page { size: A4; margin: 15mm 19mm 16mm;
-    @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #777; font-family: "Apple SD Gothic Neo", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif; } }
-  .badge { font-size: 9pt; font-weight: 700; color: #fff; background: #a35a00; border-radius: 2pt; padding: 1pt 5pt; margin-left: 6pt; vertical-align: middle; letter-spacing: 0; }
-  h3 { break-after: avoid; }
-  ol > li { font-weight: 600; }
-  .ans { font-weight: 400; font-size: 9.4pt; line-height: 1.5; border-left: 2.5pt solid #17406d; background: #f6f9fc; padding: 4pt 9pt 5pt; margin: 4pt 0 8pt -14pt; }
-  ol.subq .ans { margin-left: 0; }
-  .ans.missing { border-color: #b00020; background: #fdeef0; color: #b00020; }
-  .ans p { margin: 3pt 0; orphans: 3; widows: 3; }
-  .ans ul { margin: 2pt 0 3pt; padding-left: 14pt; }
-  .ans li { margin: 1.5pt 0; font-weight: 400; }
-  .ans table { margin: 4pt 0 5pt; font-size: 8.8pt; break-inside: avoid; background: #fff; }
-  .ans th { border: 0.6pt solid #b9c0c9; padding: 2.5pt 6pt; background: #e8edf3; font-weight: 600; text-align: left; }
-  .ans td, .ans td:first-child { width: auto; background: none; font-weight: 400; padding: 2.5pt 6pt; }
-  .ans .eq { text-align: center; margin: 5pt 0; font-size: 10pt; }
-  .ans .note { color: #555; font-size: 8.6pt; }
-  .ans .chk { border-top: 0.6pt dashed #9aa4b0; padding-top: 3pt; margin-top: 5pt; color: #333; }
-  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2pt; }
-  .frac > span:first-child { border-bottom: 0.7pt solid #1c1f23; padding: 0 3pt 1pt; }
-  .frac > span:last-child { padding: 1pt 3pt 0; }
-  i.v { font-family: "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
-</style>
-</head>
-<body>
-
-<div class="head">
-  <h1>1주차 해설 — LiDAR 지면 제거 전처리<span class="badge">운영진용</span></h1>
-  <img class="logo" src="../aiv_logo.png" alt="AIV">
-</div>
-
-<table>
-  <tr><td>목표</td><td>LiDAR의 raw points를 입력받아 지면에 찍힌 점을 제거하고 물체의 점만 남긴다.</td></tr>
-  <tr><td>입력 토픽</td><td><code>/velodyne_points</code></td></tr>
-  <tr><td>출력 토픽</td><td><code>/patchworkpp/nonground</code>, <code>/patchworkpp/ground</code></td></tr>
-  <tr><td>패키지 이름</td><td><code>lidar_ground_seg</code></td></tr>
-  <tr><td>제출 파일</td><td>① 보고서 PDF &nbsp;② 발표 PPT (보고서 내용을 발표용으로 정리) &nbsp;③ 패키지 소스 &nbsp;④ 시연 영상</td></tr>
-</table>
-
-<h2>전체 파이프라인</h2>
-<svg viewBox="0 -2 720 150" width="100%" style="display:block;margin:6pt 0 0"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#555"/></marker></defs><text x="188.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">인지</text><line x1="0" y1="130" x2="376" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="439.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">판단</text><line x1="404" y1="130" x2="474" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="529.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">제어</text><line x1="494" y1="130" x2="564" y2="130" stroke="#c3cad3" stroke-width="1"/><text x="652.0" y="143" text-anchor="middle" font-size="9.5" fill="#6b7480">차량 인터페이스</text><line x1="584" y1="130" x2="720" y2="130" stroke="#c3cad3" stroke-width="1"/><rect x="0" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">LiDAR 드라이버</text><rect x="0" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="41.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">카메라 드라이버</text><line x1="82" y1="40" x2="97" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="82" y1="100" x2="97" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="98" y="22" width="82" height="36" rx="3" fill="#17406d" stroke="#17406d" stroke-width="1"/><text x="139.0" y="44.0" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">지면 제거</text><rect x="98" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="139.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">BEV 변환</text><line x1="180" y1="40" x2="195" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="180" y1="100" x2="195" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="196" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="237.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">클러스터링</text><rect x="196" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="237.0" y="104.0" text-anchor="middle" font-size="11" fill="#1c1f23">차선 분할</text><line x1="278" y1="40" x2="293" y2="40" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><line x1="278" y1="100" x2="293" y2="100" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="294" y="22" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="44.0" text-anchor="middle" font-size="11" fill="#1c1f23">BBox 생성</text><rect x="294" y="82" width="82" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="335.0" y="97.5" text-anchor="middle" font-size="11" fill="#1c1f23">차선</text><text x="335.0" y="110.5" text-anchor="middle" font-size="11" fill="#1c1f23">클러스터링</text><text x="139" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#17406d">이번 과제 ▼</text><path d="M376,40 H390 V62 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><path d="M376,100 H390 V78 H403" fill="none" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="404" y="46" width="70" height="48" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="439.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">경로 계획</text><line x1="474" y1="70" x2="493" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="494" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="529.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">제어</text><line x1="564" y1="70" x2="583" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="584" y="52" width="70" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="619.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">시리얼 브릿지</text><line x1="654" y1="70" x2="673" y2="70" stroke="#555" stroke-width="1.1" marker-end="url(#ah)"/><rect x="674" y="52" width="46" height="36" rx="3" fill="#fff" stroke="#8d98a6" stroke-width="1"/><text x="697.0" y="74.0" text-anchor="middle" font-size="11" fill="#1c1f23">차량</text></svg>
-
-<h2>유의 사항</h2>
-<ul>
-  <li>토픽 이름과 패키지 이름은 위 표를 그대로 따름. 2주차 과제가 이 출력 토픽을 입력으로 사용함.</li>
-  <li>출력 메시지의 타입과 <code>header</code>는 입력과 동일하게 유지함.</li>
-  <li>코드는 AI로 작성해도 됨. 단, 발표에서 코드의 모든 줄에 대해 질문함.</li>
-</ul>
-
-<h2>요구사항</h2>
-
-<h3>이론</h3>
-<ol>
-  <li>LiDAR 센서의 거리 측정 원리를 설명하시오.
-<div class="ans">
+<!-- Q:1 -->
 <p>LiDAR는 레이저 펄스를 쏘고, 물체에 반사되어 돌아올 때까지 걸린 시간으로 거리를 잰다. 이를 ToF(Time of Flight) 방식이라 한다.</p>
 <div class="eq"><i class="v">d</i> = <span class="frac"><span><i class="v">c</i> · Δ<i class="v">t</i></span><span>2</span></span>
   <span class="note">(<i class="v">c</i>: 빛의 속도 약 3×10⁸ m/s, Δ<i class="v">t</i>: 왕복 시간. 왕복이므로 2로 나눈다)</span></div>
@@ -88,10 +12,8 @@
   <li>반사광의 세기는 intensity 값으로 함께 기록된다.</li>
 </ul>
 <p class="chk"><b>채점 포인트.</b> 식과 "왕복이라 2로 나눈다"를 말하는가. 추가 질문: 1 cm를 구분하려면 시간을 얼마나 정밀하게 재야 하는가 → Δ<i class="v">t</i> = 2 × 0.01 / (3×10⁸) ≈ 67 ps.</p>
-</div>
-</li>
-  <li>제공받은 LiDAR의 사양을 조사하고, 각 채널이 지면에 닿는 거리를 계산하시오.
-<div class="ans">
+
+<!-- Q:2 -->
 <p>아래는 Velodyne VLP-16 기준이다. 다른 모델을 지급했다면 해당 모델의 매뉴얼 값으로 바꿔 채점한다.</p>
 <table>
   <tr><th>항목</th><th>VLP-16</th></tr>
@@ -112,10 +34,8 @@
 </table>
 <p class="note">단위 m. 0.90은 지난 저장소의 Patchwork++ 설정값, 0.73은 같은 저장소 TF의 z값이다. 실제 높이는 실측해야 한다.</p>
 <p class="chk"><b>채점 포인트.</b> ① 높이를 어디서 얻었는지 밝혔는가(실측 또는 가정) ② 가장 가까운 지면 점까지 사각지대가 있다는 것, 멀어질수록 지면 링 간격이 급격히 벌어진다는 것을 읽어 냈는가. 32채널(VLP-32C)은 수직각이 −25° ~ +15°이고 간격이 균일하지 않으므로 채널별 각도표를 찾아 같은 식을 적용해야 한다.</p>
-</div>
-</li>
-  <li>입력 토픽의 메시지 타입과 그 구조를 설명하시오.
-<div class="ans">
+
+<!-- Q:3 -->
 <p>타입은 <code>sensor_msgs/msg/PointCloud2</code>이다. 점들을 배열로 나열하지 않고 하나의 바이트 덩어리(<code>data</code>)에 담으며, 해석 방법을 메타데이터로 함께 보낸다.</p>
 <table>
   <tr><th>필드</th><th>의미</th></tr>
@@ -129,14 +49,8 @@
 </table>
 <p>Velodyne 드라이버의 fields는 보통 <code>x, y, z, intensity</code>(float32)와 <code>ring</code>(채널 번호), <code>time</code>(프레임 내 상대 시각)이다.</p>
 <p class="chk"><b>채점 포인트.</b> "<i class="v">i</i>번째 점의 x는 data의 몇 번째 바이트에 있는가"(= <i class="v">i</i> × point_step + x의 offset)에 답하는가. 코드에서 ROS 메시지를 PCL 점군으로 바꾸는 줄이 이 구조를 해석하는 과정임을 아는가.</p>
-</div>
-</li>
-</ol>
 
-<h3>구현</h3>
-<ol start="4">
-  <li>입력 토픽을 직접 확인하고 메시지 타입, QoS, 좌표계, 프레임당 점 개수, 발행 주기를 보고하시오.
-<div class="ans">
+<!-- Q:4 -->
 <table>
   <tr><th>확인 항목</th><th>확인 방법</th><th>기대값 (VLP-16, 10 Hz)</th></tr>
   <tr><td>메시지 타입</td><td><code>ros2 topic info -v</code></td><td><code>sensor_msgs/msg/PointCloud2</code></td></tr>
@@ -146,10 +60,8 @@
   <tr><td>발행 주기</td><td><code>ros2 topic hz</code></td><td>약 10 Hz</td></tr>
 </table>
 <p class="chk"><b>채점 포인트.</b> 명령과 출력 텍스트를 직접 붙였는가. rosbag으로 확인한 경우 QoS는 녹화 당시 값이 재생된다는 점, 점 개수가 프레임마다 다르다는 점을 알고 있는가.</p>
-</div>
-    <ol class="subq">
-      <li>QoS의 종류에 대해 설명하시오.
-<div class="ans">
+
+<!-- Q:4-1 -->
 <p>QoS(Quality of Service)는 토픽의 전달 방식을 정하는 정책들의 묶음이다.</p>
 <table>
   <tr><th>정책</th><th>선택지</th><th>의미</th></tr>
@@ -169,12 +81,8 @@
   <tr><td>Reliable</td><td>Reliable</td><td>됨</td></tr>
 </table>
 <p class="chk"><b>채점 포인트.</b> 호환 규칙("구독자가 발행자보다 더 많이 요구하면 연결되지 않는다")을 아는가. 추가 질문: RViz에 점군이 안 보일 때 무엇부터 확인하는가 → RViz 디스플레이의 Reliability를 Best Effort로, Fixed Frame을 <code>velodyne</code>로.</p>
-</div>
-</li>
-    </ol>
-  </li>
-  <li>z-threshold, RANSAC, Patchwork++를 모두 적용하고, 각 알고리즘의 원리와 결과(RViz 화면)를 비교하시오.
-<div class="ans">
+
+<!-- Q:5 -->
 <table>
   <tr><th>알고리즘</th><th>원리</th><th>지면 가정</th><th>약점</th></tr>
   <tr><td>z-threshold</td><td>센서 좌표계에서 지면 높이는 약 −<i class="v">h</i>. <i class="v">z</i> &lt; −<i class="v">h</i> + 여유값인 점을 지면으로 본다.</td><td>수평한 평면 하나</td><td>경사, 센서 기울기, 차체 흔들림</td></tr>
@@ -189,10 +97,8 @@
   <li>Patchwork++: 가장 깨끗하고 프레임 간 결과가 안정적이다. 센서 높이가 틀리면 급격히 나빠진다.</li>
 </ul>
 <p class="chk"><b>채점 포인트.</b> 세 결과를 <u>같은 프레임, 같은 시야</u>로 캡처했는가. ground와 nonground를 다른 색으로 구분했는가. 콘이 있는 장면을 포함했는가. Patchwork++가 이전 버전(Patchwork)에 더한 것(지면 아래 반사 잡음 제거, 수직 구조물 사전 제거, 임계값 자동 조정, 시간적 복원)을 한 줄씩 말할 수 있으면 가점.</p>
-</div>
-</li>
-  <li>세 알고리즘 중 하나를 선정하고, 선정한 이유를 제시하시오.
-<div class="ans">
+
+<!-- Q:6 -->
 <p>정답이 하나로 정해진 문제가 아니다. 지난 대회 파이프라인은 Patchwork++를 썼고, 대부분 같은 결론에 도달한다. 평지 전용 트랙이라는 조건을 근거로 z-threshold나 RANSAC을 고르는 것도 한계를 알고 있다면 인정한다.</p>
 <p>이유로 인정할 만한 근거는 다음과 같다.</p>
 <ul>
@@ -202,10 +108,8 @@
   <li>경사·차체 흔들림에 대한 강건성, 파라미터 조정의 난이도</li>
 </ul>
 <p class="chk"><b>채점 포인트.</b> 이유가 본인의 5번 결과에서 나왔는가("논문에서 좋다고 해서"는 불충분). 선택하지 않은 두 알고리즘을 버린 이유와, 고른 알고리즘의 약점을 함께 말하는가.</p>
-</div>
-</li>
-  <li>선정한 알고리즘의 파라미터를 모두 설명하고, 그중 하나를 바꿔 가며 결과가 어떻게 변하는지 그래프로 보이시오.
-<div class="ans">
+
+<!-- Q:7 -->
 <p>Patchwork++를 고른 경우의 파라미터. 괄호는 지난 저장소 설정값이다.</p>
 <table>
   <tr><th>파라미터</th><th>의미</th></tr>
@@ -222,14 +126,8 @@
 <p>다른 알고리즘을 고른 경우: z-threshold는 센서 높이와 여유값, RANSAC은 거리 임계값·최대 반복 횟수·목표 확률이다. RANSAC의 반복 횟수는 <i class="v">k</i> = log(1−<i class="v">p</i>) / log(1−<i class="v">w</i>³)로 정해진다(<i class="v">p</i>: 성공 확률, <i class="v">w</i>: 지면 점 비율. <i class="v">w</i>=0.5, <i class="v">p</i>=0.99면 약 35회, <i class="v">w</i>=0.3이면 약 169회).</p>
 <p><b>그래프에서 기대되는 경향.</b> 거리 임계값(<code>th_dist</code>)을 키우면 남는 지면 점은 줄지만 콘 아랫부분의 점도 함께 사라진다. 즉 두 지표가 반대로 움직이는 절충 관계가 보여야 한다. <code>sensor_height</code>를 실제와 다르게 주면 지면 대부분이 nonground로 남거나 물체가 지면으로 분류된다.</p>
 <p class="chk"><b>채점 포인트.</b> 가로축이 파라미터, 세로축이 본인이 정의한 지표(예: 남은 지면 점 수, 콘 영역의 점 수)인 그래프가 있는가. 3단계 이상 바꿨는가. 최종값을 고른 근거를 그래프로 설명하는가.</p>
-</div>
-</li>
-</ol>
 
-<h3>패키지</h3>
-<ol start="8">
-  <li><code>package.xml</code>과 <code>CMakeLists.txt</code>를 작성하고, 각 항목이 왜 필요한지 설명하시오.
-<div class="ans">
+<!-- Q:8 -->
 <table>
   <tr><th><code>package.xml</code> 항목</th><th>필요한 이유</th></tr>
   <tr><td><code>name</code>, <code>version</code>, <code>description</code>, <code>maintainer</code>, <code>license</code></td><td>패키지 식별 정보. <code>name</code>은 <code>ros2 run</code>·<code>ros2 launch</code>에서 쓰는 이름이며 CMake의 프로젝트 이름과 같아야 한다</td></tr>
@@ -249,33 +147,23 @@
   <tr><td><code>ament_package()</code></td><td>패키지 정보를 등록한다. 반드시 마지막 줄</td></tr>
 </table>
 <p class="chk"><b>채점 포인트.</b> 코드에서 include한 패키지가 두 파일에 모두 선언되어 있는가. 추가 질문: 설치 규칙을 지우면 어떤 명령에서 어떤 에러가 나는가 → 빌드는 되지만 <code>ros2 launch</code>가 launch 파일을 찾지 못한다. <code>source install/setup.bash</code>는 무엇을 하는가 → 설치된 패키지의 경로를 환경 변수에 등록한다.</p>
-</div>
-</li>
-  <li>모든 파라미터는 yaml 파일로 분리하고, launch 파일 하나로 실행되게 하시오.
-<div class="ans">
+
+<!-- Q:9 -->
 <ul>
   <li><b>yaml.</b> 최상위 키는 노드 이름, 그 아래 <code>ros__parameters</code>, 그 아래에 파라미터를 둔다. 센서 높이, 임계값, 반복 횟수, 거리 범위, 알고리즘 선택 등 조정 가능한 값이 모두 여기 있어야 한다.</li>
   <li><b>노드.</b> 파라미터를 선언하고 읽어 온다. 소스 코드에 조정값이 숫자로 직접 적혀 있으면 안 된다.</li>
   <li><b>launch.</b> 패키지의 share 폴더에서 yaml 경로를 찾아 노드에 넘긴다. <code>ros2 launch lidar_ground_seg &lt;파일명&gt;</code> 한 줄로 실행되어야 한다.</li>
 </ul>
 <p class="chk"><b>채점 포인트.</b> ① <code>ros2 param list</code>·<code>ros2 param get</code>으로 yaml 값이 실제 반영됐음을 보였는가 ② yaml의 노드 이름이 실제 노드 이름과 다르면 <u>에러 없이 기본값으로 실행된다</u>. 가장 흔한 실수이므로 발표에서 yaml 값을 바꿔 결과가 달라지는지 직접 시켜 본다 ③ yaml을 고친 뒤 다시 빌드해야 하는지, 왜 그런지(설치 폴더의 사본을 읽기 때문. <code>--symlink-install</code>로 빌드하면 불필요) 아는가.</p>
-</div>
-</li>
-</ol>
 
-<h3>성능</h3>
-<ol start="10">
-  <li>입력 토픽과 출력 토픽의 발행 주기와 지연을 각각 측정하고, 차이가 나는 이유를 설명하시오.
-<div class="ans">
+<!-- Q:10 -->
 <p><b>정의.</b> 주기는 1초에 나오는 메시지 수(<code>ros2 topic hz</code>), 지연은 <code>header.stamp</code>로부터 수신 시각까지 지난 시간(<code>ros2 topic delay</code>)이다.</p>
 <p><b>기대 결과.</b> 처리 시간이 입력 주기(100 ms)보다 짧으면 출력 주기는 입력과 같다(약 10 Hz). 달라지는 것은 지연이다.</p>
 <div class="eq">출력 지연 ≈ 입력 지연 + 노드의 처리 시간</div>
 <p><b>차이가 나는 이유.</b> 노드가 메시지를 받아 변환하고, 알고리즘을 돌리고, 다시 메시지로 만들어 발행하는 데 시간이 걸리기 때문이다. 주기는 "얼마나 자주"이고 지연은 "얼마나 늦게"이므로, 처리 시간은 지연에 먼저 나타난다.</p>
 <p class="chk"><b>채점 포인트.</b> ① 주기와 지연을 구분해 말하는가 ② 두 토픽의 지연 차이가 노드 로그의 처리 시간과 대략 맞는지 확인했는가 ③ rosbag 재생 시 지연이 비정상적으로 크게 나오는 이유(stamp가 녹화 당시 시각)를 아는가. 이 경우에도 입력과 출력의 <u>지연 차이</u>는 유효하다 ④ 출력 stamp에 현재 시각을 넣으면 출력 지연이 0에 가깝게 나온다. 유의 사항(header 유지) 위반이다.</p>
-</div>
-</li>
-  <li>노드의 처리 시간이 길어질 때 출력 토픽의 주기와 지연이 어떻게 변하는지 실험으로 보이고, 그 이유를 설명하시오.
-<div class="ans">
+
+<!-- Q:11 -->
 <p><b>실험 방법.</b> 콜백 안에 인위적인 대기 시간을 넣어 처리 시간을 늘려 가며 출력의 주기와 지연을 잰다.</p>
 <table>
   <tr><th>추가 대기 시간</th><th>출력 주기 (입력 10 Hz)</th><th>출력 지연</th></tr>
@@ -286,10 +174,8 @@
 </table>
 <p><b>이유.</b> 노드는 콜백을 한 번에 하나씩 처리한다. 처리 시간이 입력 주기보다 짧으면 다음 메시지가 오기 전에 끝나므로 주기는 유지되고 지연만 늘어난다. 처리 시간이 입력 주기를 넘으면 처리 중에 새 메시지가 도착해 대기열에 쌓이고, 대기열(Keep Last N)이 차면 오래된 메시지를 버린다. 이때 출력 주기는 1 / 처리 시간으로 떨어진다. 대기열이 깊으면 버려지는 대신 오래 기다린 메시지를 처리하게 되어 지연이 더 커진다.</p>
 <p class="chk"><b>채점 포인트.</b> 주기가 꺾이는 지점이 "처리 시간 = 입력 주기"임을 실험과 설명 양쪽에서 보였는가. 추가 질문: 자율주행에서 메시지를 버리는 것과 늦게 처리하는 것 중 무엇이 더 위험한가 → 늦은 데이터로 판단하는 쪽. 그래서 인지 노드는 대기열을 얕게 둔다.</p>
-</div>
-</li>
-  <li>선정한 알고리즘의 연산량을 이론적으로 설명하고, 실제 측정한 처리 시간과 비교하시오.
-<div class="ans">
+
+<!-- Q:12 -->
 <table>
   <tr><th>알고리즘</th><th>이론 연산량 (N: 점 개수)</th></tr>
   <tr><td>z-threshold</td><td>O(N). 점마다 비교 한 번</td></tr>
@@ -298,9 +184,3 @@
 </table>
 <p><b>비교 방법과 기대 결과.</b> 입력 점을 25%, 50%, 100%로 줄여 가며 처리 시간을 재면 점 개수에 거의 비례하는 직선이 나온다. 직선이 원점을 지나지 않는 것은 메시지 변환·발행 같은 고정 비용 때문이다. RANSAC은 반복 횟수를 바꾸면 그에 비례해 변한다.</p>
 <p class="chk"><b>채점 포인트.</b> ① 가로축 점 개수, 세로축 처리 시간인 그래프가 있는가 ② 이론과 어긋나는 부분을 설명하는가(고정 비용, 메시지 변환도 O(N), 측정 잡음) ③ 실험 환경(CPU)을 적었는가. 처리 시간의 절댓값은 컴퓨터마다 다르므로 값 자체가 아니라 경향으로 채점한다. 참고로 VLP-16 한 프레임(2만 ~ 3만 점)은 세 알고리즘 모두 입력 주기 100 ms보다 훨씬 짧게 처리되는 것이 정상이다.</p>
-</div>
-</li>
-</ol>
-
-</body>
-</html>
