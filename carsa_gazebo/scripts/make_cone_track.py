@@ -18,8 +18,8 @@ from scipy.sparse import lil_matrix
 # ── 설정값 ──
 M_PER_PX = 0.22      # 그림 1픽셀의 실제 길이 [m] (모눈 한 칸은 약 34픽셀)
 MIN_RADIUS = 3.55    # 중심선 최소 회전 반경 [m]. 이보다 급한 곳은 이 값까지 완만하게 편다
-ROAD_WIDTH = 3.6     # 좌우 콘 중심 사이 거리 [m]  (tracking_test.world 입구 2.4 m 의 1.5배)
-CONE_GAP = 0.8       # 같은 줄의 콘 간격 [m]       (tracking_test.world 도로 구간의 평균)
+ROAD_WIDTH = 3.6     # 좌우 콘 중심 사이 거리 [m]  (예전 tracking_test.world 입구 2.4 m 의 1.5배)
+CONE_GAP = 0.8       # 같은 줄의 콘 간격 [m]       (예전 tracking_test.world 도로 구간의 평균)
 CONE_SCALE = 10      # 콘 모델 배율. 10이면 높이 1.09 m, 바닥 0.50 m (기존 월드와 같음)
 START_BACK = 1.5     # 첫 콘보다 이만큼 뒤에 차량을 놓는다 [m]
 STEP = 0.6           # 중심선 계산 간격 [m]
@@ -144,11 +144,11 @@ def cone_sdf(name, x, y):
 
 
 def write_world(path, left, right):
-    """바닥, 조명, 물리 설정은 tracking_test.world 의 앞부분을 그대로 쓰고 콘만 새로 넣는다."""
-    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../worlds/tracking_test.world')
+    """바닥, 조명, 물리 설정은 지금의 hand_drawn_track.world 의 앞부분을 그대로 쓰고 콘만 새로 넣는다."""
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../worlds/hand_drawn_track.world')
     with open(base) as f:
         text = f.read()
-    text = text[:text.index("    <model name='Construction Cone'>")]
+    text = text[:text.index("    <model name='cone_left_000'>")]
     for side, row in (('left', left), ('right', right)):
         for i, (x, y) in enumerate(row):
             text += cone_sdf(f'cone_{side}_{i:03d}', x, y)
