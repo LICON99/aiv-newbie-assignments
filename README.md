@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LICON99/aiv-newbie-assignments/main/assets/aiv_logo_white.png">
+  <img src="https://raw.githubusercontent.com/LICON99/aiv-newbie-assignments/main/assets/aiv_logo.png" alt="AIV" width="140" align="right">
+</picture>
+
 # 3주차 과제1 — Ground Segmentation
 
 AIV 신입 커리큘럼 인지 트랙의 3주차 과제1이다.
