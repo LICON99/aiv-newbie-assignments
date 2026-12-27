@@ -1,4 +1,6 @@
-# AIV 신입 교육 — 베이스 워크스페이스 (Gazebo 시뮬레이션)
+<p align="right"><img src="docs/aiv_logo.png" alt="AIV" width="180"></p>
+
+# AIV 신입 커리큘럼 — 베이스 워크스페이스 (Gazebo 시뮬레이션)
 
 신입 과제를 시작하기 전에 맨 먼저 받는 브랜치(`main`)다.
 Gazebo 시뮬레이션과 그 실행 환경(Docker)만 들어 있고, 자율주행 노드는 없다.
