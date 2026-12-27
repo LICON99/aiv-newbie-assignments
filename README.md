@@ -1,7 +1,7 @@
 <p align="right">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/aiv_logo_white.png">
-    <img src="docs/aiv_logo.png" alt="AIV" width="180">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/aiv_logo_white.png">
+    <img src="assets/aiv_logo.png" alt="AIV" width="180">
   </picture>
 </p>
 
@@ -11,7 +11,7 @@
 Gazebo 시뮬레이션과 그 실행 환경(Docker)만 들어 있고, 자율주행 노드는 없다.
 주차별 과제의 패키지를 이 워크스페이스에 하나씩 더해 전체 파이프라인을 완성한다.
 
-완성했을 때의 전체 구성은 [전체 파이프라인 모식도 (PDF)](<docs/전체 파이프라인 모식도.pdf>)에 있다. 노드와 토픽의 설명도 함께 들어 있다.
+완성했을 때의 전체 구성은 [전체 파이프라인 모식도 (PDF)](<전체 파이프라인 모식도.pdf>)에 있다. 노드와 토픽의 설명도 함께 들어 있다.
 
 ## 들어 있는 것
 
