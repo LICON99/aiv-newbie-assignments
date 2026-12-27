@@ -18,12 +18,9 @@ lidar_ground_seg/
 │   ├── ground_segmenter.hpp          알고리즘의 공통 인터페이스
 │   ├── z_threshold.hpp               예시 알고리즘
 │   └── ground_seg_node.hpp           노드
-├── src/
-│   ├── z_threshold.cpp
-│   └── ground_seg_node.cpp
-└── scripts/
-    ├── save_frame.py                 결과 한 프레임을 파일로 저장
-    └── plot_frame.py                 저장한 프레임을 그래프로 그림
+└── src/
+    ├── z_threshold.cpp
+    └── ground_seg_node.cpp
 ```
 
 - 알고리즘(`ground_segmenter.hpp`, `z_threshold.*`)은 ROS에 의존하지 않는다.
@@ -43,9 +40,9 @@ ros2 launch lidar_ground_seg ground_seg.launch.py
 Gazebo가 `/velodyne_points`를 내보내고 있어야 한다. RViz에서 `/lidar/nonground`와 `/lidar/ground`를 확인한다.
 두 토픽의 QoS는 Best Effort이므로, RViz의 Reliability Policy도 Best Effort로 맞춘다.
 
-## 결과를 그래프로 만들기
+## 알고리즘의 결과 비교하기
 
-평지가 아닌 지면이 있는 맵에서 알고리즘의 결과를 그래프로 남긴다. 터미널 세 개를 쓴다.
+평지에서는 어느 알고리즘이든 결과가 비슷하다. 평지가 아닌 지면이 있는 맵에서 비교한다.
 
 ```bash
 ros2 launch carsa_gazebo ground_seg_test.launch.py
@@ -55,17 +52,7 @@ ros2 launch carsa_gazebo ground_seg_test.launch.py
 ros2 launch lidar_ground_seg ground_seg.launch.py
 ```
 
-```bash
-ros2 run lidar_ground_seg save_frame.py z_threshold.npz
-```
-
-```bash
-ros2 run lidar_ground_seg plot_frame.py z_threshold.npz z_threshold.png
-```
-
-- `save_frame.py`는 `/lidar/ground`와 `/lidar/nonground`를 한 프레임씩 받아 저장한다.
-- `plot_frame.py`는 위에서 본 그림과 옆에서 본 그림을 그린다. 지면으로 분류한 점은 초록색, 물체로 분류한 점은 빨간색이다.
-- 알고리즘을 바꿀 때마다 파일 이름을 바꿔 저장하면 그래프를 나란히 비교할 수 있다.
+RViz2에서 `/lidar/nonground`만 켜고 화면을 캡처한다. yaml의 `algorithm`을 바꿔 다시 실행하고, 같은 시점에서 캡처해 비교한다.
 
 ## 알고리즘을 추가하는 방법
 
