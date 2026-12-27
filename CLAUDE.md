@@ -51,17 +51,19 @@
 
 ## 파일과 빌드
 
+주차마다 `weekN/` 폴더 하나에 그 주차의 HTML과 PDF를 모은다. 명령은 모두 저장소 최상위에서 실행한다.
+
 | 파일 | 역할 |
 |---|---|
-| `weekN_과제지.html` | 과제지 원본. 사용자가 문구를 직접 고치기도 한다. |
-| `weekN_답안.html` | 답안 원본. `<!-- Q:4-1 -->` 주석 아래에 그 문제의 답안을 적는다. |
-| `build_key.py` | 과제지와 답안을 합쳐 `weekN_해설.html`과 해설 PDF를 만든다. 답안이 없는 문제는 빨간 상자로 표시된다. |
-| `aiv_logo.png` | 로고 |
+| `weekN/weekN_과제지.html` | 과제지 원본. 사용자가 문구를 직접 고치기도 한다. |
+| `weekN/weekN_답안.html` | 답안 원본. `<!-- Q:4-1 -->` 주석 아래에 그 문제의 답안을 적는다. |
+| `build_key.py` | 과제지와 답안을 합쳐 `weekN/weekN_해설.html`과 해설 PDF를 만든다. PDF는 `weekN/` 안에 생긴다. 답안이 없는 문제는 빨간 상자로 표시된다. |
+| `aiv_logo.png` | 로고. 최상위에 하나만 두고 과제지에서 `../aiv_logo.png`로 부른다. |
 
 과제지 PDF 만들기 (Chrome 필요. Ubuntu에서는 앞의 경로 대신 `google-chrome`):
 
 ```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week1_과제지.html"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="week1/1주차 과제_LiDAR_지면제거.pdf" "file://$PWD/week1/week1_과제지.html"
 ```
 
 해설지 PDF 만들기:

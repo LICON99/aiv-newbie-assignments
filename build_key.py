@@ -2,8 +2,9 @@
 """과제지 HTML의 각 문제 바로 밑에 답안을 끼워 넣어 해설지(HTML + PDF)를 만든다.
 
 사용법:  python3 build_key.py week1 "1주차_LiDAR_지면제거_해설(운영진용).pdf"
-입력:    week1_과제지.html (문제), week1_답안.html (<!-- Q:번호 --> 아래에 답안)
-출력:    week1_해설.html, 지정한 PDF
+입력:    week1/week1_과제지.html (문제), week1/week1_답안.html (<!-- Q:번호 --> 아래에 답안)
+출력:    week1/week1_해설.html, week1/ 안에 지정한 PDF
+주차마다 weekN/ 폴더를 하나씩 둔다. 로고는 저장소 최상위의 aiv_logo.png를 함께 쓴다.
 과제지 문구를 고친 뒤 다시 실행하면 해설지의 문제 문구도 따라 바뀐다.
 """
 import re
@@ -64,7 +65,7 @@ def ans_block(key, answers, used):
 
 
 def build(week, pdf_name):
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parent / week
     src = (here / f"{week}_과제지.html").read_text(encoding="utf-8")
     answers = load_answers(here / f"{week}_답안.html")
     used, out = set(), []
